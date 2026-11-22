@@ -1,0 +1,15 @@
+{
+  "name": "Trésors de la Sunnah",
+  "short_name": "Trésors Sunnah",
+  "description": "Jeu-questionnaire islamique à buzzers, en solo ou jusqu'à 4 joueurs sur un seul smartphone.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF8F1",
+  "theme_color": "#0B3B2E",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
