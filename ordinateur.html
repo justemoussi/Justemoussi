@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B3B2E">
+  <meta name="description" content="Trésors de la Sunnah — jeu-questionnaire islamique à buzzers, en solo ou jusqu'à 4 joueurs sur un seul smartphone.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Trésors de la Sunnah — Ordinateur</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/desktop.css">
+</head>
+<body class="is-desktop">
+
+  <!-- ═════════ Icônes (sprite SVG) ═════════ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-star8" viewBox="0 0 100 100"><rect x="21" y="21" width="58" height="58" rx="2"/><rect x="21" y="21" width="58" height="58" rx="2" transform="rotate(45 50 50)"/></symbol>
+      <symbol id="i-crescent" viewBox="0 0 24 24"><path d="M14.5 2.5a9.5 9.5 0 1 0 7 16 8 8 0 1 1-7-16z"/></symbol>
+      <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></symbol>
+      <symbol id="i-hexagon" viewBox="0 0 24 24"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7z"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></g></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></g></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></g></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></g></symbol>
+      <symbol id="i-rules" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></g></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/></g></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.4 6.5-5.4s5.5 1.8 6.5 5.4"/><path d="M15.5 5.3a3.5 3.5 0 0 1 0 6.4M18 14.9c1.6.8 2.8 2.5 3.5 5.1"/></g></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3.5M8.5 20.5h7M9.5 17.5h5"/></g></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/></g></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4.5H9"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+      <symbol id="i-tap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.5a1.5 1.5 0 0 1 2.4-1.8L9 15"/></g></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+
+    <!-- ═════════ ACCUEIL ═════════ -->
+    <section class="screen screen-home is-active" id="screen-home" aria-label="Accueil">
+      <button class="icon-btn home-sound" data-action="toggle-sound" aria-label="Activer ou couper le son">
+        <svg class="ico"><use href="#i-sound"/></svg>
+      </button>
+
+      <header class="hero">
+        <div class="hero-arch">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="emblem-star">
+              <use href="#i-star8"/>
+            </svg>
+            <svg viewBox="0 0 100 100" class="emblem-star emblem-star-inner">
+              <use href="#i-star8"/>
+            </svg>
+            <span class="emblem-glyph">سنة</span>
+          </div>
+          <p class="hero-kicker">Le jeu des connaissances islamiques</p>
+          <h1 class="hero-title"><span>Trésors</span><span class="hero-title-small">de la</span><span>Sunnah</span></h1>
+        </div>
+      </header>
+
+      <nav class="home-actions" aria-label="Menu principal">
+        <button class="btn btn-gold btn-xl" data-action="start-game">
+          <svg class="ico"><use href="#i-play"/></svg> Commencer une partie
+        </button>
+        <div class="home-modes">
+          <button class="mode-card" data-action="setup-solo">
+            <span class="mode-ico"><svg class="ico"><use href="#i-user"/></svg></span>
+            <span class="mode-title">Mode solo</span>
+            <span class="mode-sub">Battez votre record</span>
+          </button>
+          <button class="mode-card" data-action="setup-multi">
+            <span class="mode-ico"><svg class="ico"><use href="#i-users"/></svg></span>
+            <span class="mode-title">Multijoueur</span>
+            <span class="mode-sub">2 à 4 buzzers</span>
+          </button>
+        </div>
+        <div class="home-links">
+          <button class="link-btn" data-action="go" data-target="rules">
+            <svg class="ico"><use href="#i-rules"/></svg> Règles du jeu
+          </button>
+          <button class="link-btn" data-action="go" data-target="library">
+            <svg class="ico"><use href="#i-book"/></svg> Bibliothèque des hadiths
+          </button>
+        </div>
+        <a class="switch-version" href="mobile.html">Passer à la version smartphone</a>
+      </nav>
+
+      <section class="honor" id="home-honor" hidden>
+        <h2 class="section-title"><svg class="ico"><use href="#i-trophy"/></svg> Tableau d'honneur</h2>
+        <ol class="honor-list" id="honor-list"></ol>
+      </section>
+    </section>
+
+    <!-- ═════════ CONFIGURATION ═════════ -->
+    <section class="screen screen-setup" id="screen-setup" aria-label="Configuration de la partie">
+      <header class="topbar">
+        <button class="icon-btn" data-action="go" data-target="home" aria-label="Retour"><svg class="ico"><use href="#i-back"/></svg></button>
+        <h2 class="topbar-title">Nouvelle partie</h2>
+        <span class="topbar-spacer"></span>
+      </header>
+
+      <div class="scroll">
+        <div class="setup-block">
+          <h3 class="block-title">Nombre de joueurs</h3>
+          <div class="segmented" id="count-seg" role="radiogroup" aria-label="Nombre de joueurs">
+            <button role="radio" data-count="1">1</button>
+            <button role="radio" data-count="2">2</button>
+            <button role="radio" data-count="3">3</button>
+            <button role="radio" data-count="4">4</button>
+          </div>
+          <p class="hint" id="count-hint"></p>
+        </div>
+
+        <div class="setup-block">
+          <h3 class="block-title">Joueurs</h3>
+          <div class="players-edit" id="players-edit"></div>
+        </div>
+
+        <div class="setup-block">
+          <h3 class="block-title">Catégorie</h3>
+          <div class="chips" id="cat-chips"></div>
+        </div>
+
+        <div class="setup-block">
+          <h3 class="block-title">Niveau</h3>
+          <div class="segmented segmented-text" id="level-seg">
+            <button data-level="0">Tous</button>
+            <button data-level="1">Débutant</button>
+            <button data-level="2">Intermédiaire</button>
+            <button data-level="3">Expert</button>
+          </div>
+        </div>
+
+        <div class="setup-block">
+          <h3 class="block-title">Nombre de questions</h3>
+          <div class="segmented" id="total-seg">
+            <button data-total="5">5</button>
+            <button data-total="10">10</button>
+            <button data-total="15">15</button>
+            <button data-total="20">20</button>
+          </div>
+          <p class="hint" id="available-hint"></p>
+        </div>
+
+        <div class="setup-block">
+          <h3 class="block-title">Options</h3>
+          <label class="toggle">
+            <input type="checkbox" id="opt-streak">
+            <span class="toggle-ui"></span>
+            <span class="toggle-text"><strong>Bonus de série</strong><small>+5 points toutes les 3 bonnes réponses consécutives</small></span>
+          </label>
+          <label class="toggle" data-multi-only>
+            <input type="checkbox" id="opt-face">
+            <span class="toggle-ui"></span>
+            <span class="toggle-text"><strong>Disposition face à face</strong><small>Une partie des buzzers en haut, retournés, pour jouer autour d'une table</small></span>
+          </label>
+        </div>
+      </div>
+
+      <footer class="bottom-bar">
+        <button class="btn btn-emerald btn-xl btn-block" data-action="launch-game">
+          <svg class="ico"><use href="#i-play"/></svg> Lancer la partie
+        </button>
+      </footer>
+    </section>
+
+    <!-- ═════════ JEU ═════════ -->
+    <section class="screen screen-game" id="screen-game" aria-label="Partie en cours">
+      <header class="game-bar">
+        <button class="icon-btn icon-btn-light" data-action="quit-game" aria-label="Quitter la partie"><svg class="ico"><use href="#i-close"/></svg></button>
+        <div class="game-progress">
+          <span class="game-progress-label" id="progress-label">Question 1 / 10</span>
+          <span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span>
+        </div>
+        <button class="icon-btn icon-btn-light" id="peek-btn" aria-label="Réponse pour l'animateur (maintenir appuyé, ou touche K)" title="Réponse pour l'animateur : maintenir le clic ou la touche K"><svg class="ico"><use href="#i-key"/></svg></button>
+        <button class="icon-btn icon-btn-light" data-action="toggle-sound" aria-label="Activer ou couper le son"><svg class="ico"><use href="#i-sound"/></svg></button>
+      </header>
+
+      <div class="rank-strip" id="rank-strip" aria-label="Classement"></div>
+
+      <div class="zones zones-top" id="zones-top"></div>
+
+      <main class="stage" id="stage">
+        <article class="q-card" id="q-card">
+          <div class="q-meta">
+            <span class="pill" id="q-cat"></span>
+            <span class="pill pill-level" id="q-level"></span>
+          </div>
+          <p class="q-text" id="q-text"></p>
+        </article>
+
+        <!-- Étape 1 : lancement -->
+        <div class="panel panel-launch" id="panel-launch">
+          <button class="btn btn-gold btn-xl launch-btn" data-action="launch-question">
+            <svg class="ico"><use href="#i-play"/></svg> Lancer la question
+          </button>
+          <p class="hint center" id="launch-hint">Les buzzers s'activeront au lancement.</p>
+        </div>
+
+        <!-- Étape 2 : chronomètre général -->
+        <div class="panel panel-timer" id="panel-timer" hidden>
+          <div class="ring" id="main-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" cx="60" cy="60" r="52" pathLength="100"/>
+            </svg>
+            <span class="ring-value" id="main-value">20</span>
+          </div>
+          <p class="timer-label" id="timer-label">Buzzez !</p>
+        </div>
+
+        <!-- Étape 3 : un joueur a buzzé -->
+        <div class="panel panel-answer" id="panel-answer" hidden>
+          <div class="answer-banner" id="answer-banner">
+            <span class="answer-who" id="answer-who"></span>
+            <strong class="answer-call">C'est à toi de répondre !</strong>
+          </div>
+          <div class="answer-row">
+            <div class="ring ring-small" id="answer-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg" cx="60" cy="60" r="52" pathLength="100"/>
+              </svg>
+              <span class="ring-value" id="answer-value">10</span>
+            </div>
+            <button class="btn btn-emerald btn-lg" data-action="answer-given">
+              <svg class="ico"><use href="#i-check"/></svg> Réponse donnée
+            </button>
+          </div>
+        </div>
+
+        <!-- Rebond après erreur -->
+        <div class="panel panel-rebound" id="panel-rebound" hidden>
+          <p class="rebound-text" id="rebound-text"></p>
+        </div>
+
+        <!-- Étapes 4 et 5 : carte de réponse et validation -->
+        <div class="panel panel-reveal" id="panel-reveal" hidden>
+          <p class="reveal-status" id="reveal-status"></p>
+          <div class="flip" id="flip-card" role="button" tabindex="0" aria-label="Afficher la réponse">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg class="flip-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star8"/></svg>
+                <span class="flip-front-title">Afficher la réponse</span>
+                <span class="flip-front-sub"><svg class="ico"><use href="#i-tap"/></svg> Toucher pour retourner</span>
+              </div>
+              <div class="flip-face flip-back" id="flip-back"></div>
+            </div>
+          </div>
+          <div class="reveal-actions" id="reveal-actions"></div>
+        </div>
+      </main>
+
+      <div class="zones zones-bottom" id="zones-bottom"></div>
+
+      <footer class="host-keys" aria-label="Raccourcis de l'animateur">
+        <span><kbd>Espace</kbd> lancer · continuer</span>
+        <span><kbd>Entrée</kbd> réponse donnée</span>
+        <span><kbd>R</kbd> retourner</span>
+        <span><kbd>V</kbd> bonne</span>
+        <span><kbd>X</kbd> mauvaise</span>
+        <span><kbd>K</kbd> voir la réponse</span>
+        <span><kbd>Échap</kbd> quitter</span>
+      </footer>
+
+      <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- ═════════ RÉSULTATS ═════════ -->
+    <section class="screen screen-results" id="screen-results" aria-label="Résultats">
+      <div class="scroll">
+        <header class="results-hero" id="results-hero"></header>
+        <section class="results-block">
+          <h3 class="section-title">Classement final</h3>
+          <ol class="results-list" id="results-list"></ol>
+        </section>
+        <section class="results-block" id="review-block">
+          <h3 class="section-title">Questions à revoir</h3>
+          <div class="review-list" id="review-list"></div>
+        </section>
+      </div>
+      <footer class="bottom-bar bottom-bar-split">
+        <button class="btn btn-ghost btn-lg" data-action="go" data-target="home"><svg class="ico"><use href="#i-home"/></svg> Accueil</button>
+        <button class="btn btn-emerald btn-lg" data-action="replay"><svg class="ico"><use href="#i-replay"/></svg> Rejouer</button>
+      </footer>
+    </section>
+
+    <!-- ═════════ RÈGLES ═════════ -->
+    <section class="screen screen-rules" id="screen-rules" aria-label="Règles du jeu">
+      <header class="topbar">
+        <button class="icon-btn" data-action="go" data-target="home" aria-label="Retour"><svg class="ico"><use href="#i-back"/></svg></button>
+        <h2 class="topbar-title">Règles du jeu</h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="scroll prose">
+        <div class="rule-card">
+          <h3><span class="rule-num">1</span> Le principe</h3>
+          <p>Un animateur tient le téléphone (ou le pose au centre de la table) et lit chaque question à voix haute. Les joueurs s'affrontent à l'aide de buzzers tactiles : le plus rapide prend la main.</p>
+        </div>
+        <div class="rule-card">
+          <h3><span class="rule-num">2</span> Déroulement d'une question</h3>
+          <ol>
+            <li>L'animateur touche <strong>« Lancer la question »</strong> : un chronomètre de <strong>20 secondes</strong> démarre et tous les buzzers s'activent.</li>
+            <li>Le <strong>premier</strong> joueur qui appuie sur son buzzer obtient la parole. Les autres buzzers sont aussitôt bloqués.</li>
+            <li>Il dispose de <strong>10 secondes</strong> pour répondre oralement. Passé ce délai, sa réponse est considérée comme non donnée.</li>
+            <li>L'animateur retourne la carte <strong>« Afficher la réponse »</strong> puis valide : bonne ou mauvaise réponse.</li>
+          </ol>
+        </div>
+        <div class="rule-card">
+          <h3><span class="rule-num">3</span> Les points</h3>
+          <ul class="score-rules">
+            <li><span class="badge badge-good">+10</span> Bonne réponse</li>
+            <li><span class="badge badge-bad">−5</span> Mauvaise réponse</li>
+            <li><span class="badge badge-neutral">0</span> Absence de réponse</li>
+            <li><span class="badge badge-gold">+5</span> Bonus de série : toutes les 3 bonnes réponses consécutives (option)</li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <h3><span class="rule-num">4</span> Le rebond</h3>
+          <p>En multijoueur, après une erreur ou un silence, les buzzers se rouvrent <strong>uniquement pour les joueurs qui n'ont pas encore répondu</strong> à cette question.</p>
+          <p class="tip">Astuce animateur : maintenez la clé <svg class="ico ico-inline"><use href="#i-key"/></svg> en haut de l'écran pour consulter discrètement la réponse, et utilisez « Valider sans révéler » pour juger avant de montrer la carte : le rebond reste ainsi équitable.</p>
+        </div>
+        <div class="rule-card">
+          <h3><span class="rule-num">5</span> Mode solo</h3>
+          <p>Le joueur buzze lorsqu'il pense connaître la réponse, la formule à voix haute, retourne la carte et s'évalue honnêtement. Le meilleur score est conservé sur l'appareil.</p>
+        </div>
+        <div class="rule-card">
+          <h3><span class="rule-num">6</span> Commandes au clavier</h3>
+          <p><strong>Buzzers des joueurs</strong> : <kbd>A</kbd> joueur 1 · <kbd>F</kbd> joueur 2 · <kbd>J</kbd> joueur 3 · <kbd>L</kbd> joueur 4 (ou <kbd>1</kbd> à <kbd>4</kbd>, ou un clic sur la zone). En solo, la barre <kbd>Espace</kbd> sert aussi de buzzer.</p>
+          <p><strong>Animateur</strong> : <kbd>Espace</kbd> lancer / retourner / continuer · <kbd>Entrée</kbd> réponse donnée · <kbd>R</kbd> retourner la carte · <kbd>V</kbd> bonne réponse · <kbd>X</kbd> mauvaise réponse · <kbd>K</kbd> (maintenir) voir la réponse · <kbd>Échap</kbd> quitter.</p>
+          <p>Astuce : branchez l'ordinateur sur un vidéoprojecteur ou une télévision pour une ambiance de plateau télévisé.</p>
+        </div>
+        <div class="rule-card rule-card-note">
+          <h3>À propos des contenus</h3>
+          <p>Les hadiths cités proviennent principalement du <strong>Sahih al-Boukhari</strong> (et, lorsque c'est indiqué, du Sahih Muslim), avec la numérotation de Muhammad Fu'âd 'Abd al-Bâqî, utilisée notamment par l'édition de Fath al-Bârî et le site sunnah.com. Les explications pédagogiques sont des commentaires et ne font pas partie des textes révélés. Pour toute question religieuse, référez-vous à des savants qualifiés.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ BIBLIOTHÈQUE ═════════ -->
+    <section class="screen screen-library" id="screen-library" aria-label="Bibliothèque des hadiths">
+      <header class="topbar">
+        <button class="icon-btn" data-action="go" data-target="home" aria-label="Retour"><svg class="ico"><use href="#i-back"/></svg></button>
+        <h2 class="topbar-title">Bibliothèque</h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="library-tools">
+        <label class="search">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <input type="search" id="lib-search" placeholder="Rechercher un mot, un thème, un numéro…" autocomplete="off">
+        </label>
+        <div class="chips chips-scroll" id="lib-filters"></div>
+      </div>
+      <div class="scroll">
+        <p class="hint lib-note">Numérotation : Muhammad Fu'âd 'Abd al-Bâqî (Fath al-Bârî, sunnah.com). Les textes arabes reproduisent la partie prophétique, parfois en extrait, sans la chaîne de transmission.</p>
+        <div class="lib-list" id="lib-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═════════ Fenêtres superposées ═════════ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel">Annuler</button>
+        <button class="btn btn-danger" id="modal-ok">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="peek" id="peek" hidden>
+    <div class="peek-card">
+      <span class="peek-label"><svg class="ico"><use href="#i-eye"/></svg> Réponse — animateur</span>
+      <p class="peek-answer" id="peek-answer"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>window.TS = { LAYOUT: "desktop" };</script>
+  <script src="js/data/hadiths.js"></script>
+  <script src="js/data/questions.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

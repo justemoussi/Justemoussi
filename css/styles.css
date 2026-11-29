@@ -740,3 +740,8 @@ kbd { display: inline-block; padding: 1px 7px; border-radius: 6px; font-family: 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Lien de changement de version */
+.switch-version { align-self: center; font-size: .8rem; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; }
+.prose a { color: var(--emerald-700); font-weight: 700; }
+.host-keys { display: none; }

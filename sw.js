@@ -1,7 +1,8 @@
 /* Trésors de la Sunnah — service worker : fonctionnement hors-ligne */
-const CACHE = "tresors-sunnah-v1";
+const CACHE = "tresors-sunnah-v2";
 const ASSETS = [
-  "./", "./index.html", "./css/styles.css",
+  "./", "./index.html", "./mobile.html", "./ordinateur.html",
+  "./css/styles.css", "./css/desktop.css",
   "./js/data/hadiths.js", "./js/data/questions.js",
   "./js/services.js", "./js/engine.js", "./js/app.js",
   "./assets/icon.svg", "./manifest.webmanifest"

@@ -2,8 +2,18 @@
 
 Jeu-questionnaire islamique interactif, inspiré des jeux télévisés à buzzers, consacré à la religion musulmane et en particulier aux hadiths du **Sahih al-Boukhari**.
 
-- **Mode solo** : un grand buzzer, auto-évaluation, record personnel conservé.
-- **Mode multijoueur (2 à 4 joueurs)** sur un seul smartphone : écran partagé en 2 zones, 3 zones ou grille 2 × 2, avec une disposition « face à face » optionnelle (buzzers du haut retournés).
+## Deux versions
+
+| | **Version smartphone** (`mobile.html`) | **Version ordinateur** (`ordinateur.html`) |
+|---|---|---|
+| Écran | Portrait, tout sur un téléphone | Grand écran, lisible à distance (vidéoprojecteur, télévision) |
+| Buzzers | Zones tactiles multi-touch : 2 zones, 3 zones ou grille 2 × 2, option « face à face » | Touches **A**, **F**, **J**, **L** (ou 1 à 4, ou clic) ; zones en une rangée |
+| Animateur | Boutons tactiles | Raccourcis : Espace, Entrée, R, V, X, K (maintenir), Échap — ou souris |
+| Révélation | Carte puis boutons en dessous | Carte et boutons de validation côte à côte |
+
+`index.html` est une page d'accueil qui propose les deux versions et recommande celle adaptée à l'appareil. Les deux versions partagent le même moteur, les mêmes questions et la même bibliothèque : une correction de contenu profite aux deux.
+
+Dans les deux versions : **mode solo** (record personnel conservé) et **multijoueur de 2 à 4 joueurs**.
 
 ## Lancer le jeu
 
@@ -32,18 +42,21 @@ L'animateur peut aussi maintenir la clé (en haut) pour voir la réponse discrè
 
 Bonus de série (option) : +5 points toutes les 3 bonnes réponses consécutives.
 
-Raccourcis clavier (ordinateur) : `1`–`4` buzzers, `Espace` pour lancer / continuer.
+Raccourcis clavier (version ordinateur) : `A` `F` `J` `L` (ou `1`–`4`) buzzers · `Espace` lancer / retourner / continuer · `Entrée` réponse donnée · `R` retourner la carte · `V` bonne réponse · `X` mauvaise réponse · `K` (maintenir) voir la réponse · `Échap` quitter.
 
 ## Architecture
 
 ```
-index.html            Écrans et sprite d'icônes SVG
-css/styles.css        Identité visuelle (jetons de couleur, motifs, animations)
+index.html            Choix de la version (smartphone / ordinateur)
+mobile.html           Version smartphone : écrans et sprite d'icônes SVG
+ordinateur.html       Version ordinateur : mêmes écrans + barre des raccourcis
+css/styles.css        Identité visuelle commune (jetons de couleur, motifs, animations)
+css/desktop.css       Mise en page grand écran (chargée par ordinateur.html)
 js/data/hadiths.js    Bibliothèque des hadiths (texte arabe, traduction, référence, commentaire)
 js/data/questions.js  Catégories, niveaux et banque de questions
 js/engine.js          Moteur de jeu pur (phases, buzzers, chronomètres, scores) — sans DOM
 js/services.js        Stockage local, sons synthétisés (Web Audio), vibrations
-js/app.js             Interface : navigation, zones, carte retournable, résultats, bibliothèque
+js/app.js             Interface commune ; `TS.LAYOUT = "desktop"` active clavier et grand écran
 sw.js, manifest       Application installable et hors-ligne
 ```
 

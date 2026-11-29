@@ -1,0 +1,230 @@
+/* ════════════════════════════════════════════════════════════════
+   TRÉSORS DE LA SUNNAH — Version ordinateur
+   Chargée après styles.css : grand écran, lisible à distance
+   (vidéoprojecteur, télévision), buzzers au clavier.
+   ════════════════════════════════════════════════════════════════ */
+
+body.is-desktop { overflow: hidden; background: var(--ivory); }
+
+.is-desktop .app {
+  max-width: none;
+  width: 100%;
+  height: 100vh;
+  box-shadow: none;
+}
+.is-desktop .app::before {
+  background: radial-gradient(ellipse at 50% 35%, rgba(251, 248, 241, .7), rgba(251, 248, 241, .92) 70%);
+}
+
+/* Survol (souris) */
+.is-desktop .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.is-desktop .mode-card:hover,
+.is-desktop .chip:hover,
+.is-desktop .rule-card:hover { box-shadow: inset 0 0 0 1.5px var(--gold), var(--shadow); }
+.is-desktop .icon-btn:hover { filter: brightness(1.08); }
+.is-desktop .link-btn:hover { background: var(--sage-100); }
+.is-desktop .scroll { scrollbar-width: thin; scrollbar-color: var(--sand-600) transparent; }
+
+/* Contenus centrés dans une colonne de lecture confortable */
+.is-desktop .scroll > *,
+.is-desktop .topbar,
+.is-desktop .library-tools,
+.is-desktop .bottom-bar > * { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; }
+.is-desktop .bottom-bar { display: flex; justify-content: center; }
+.is-desktop .bottom-bar-split { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 380px); justify-content: center; }
+.is-desktop .bottom-bar-split > * { max-width: none; }
+
+/* ═════════ Accueil : deux colonnes ═════════ */
+.is-desktop .screen-home.is-active {
+  display: grid;
+  grid-template-columns: minmax(340px, 440px) minmax(340px, 440px);
+  grid-template-areas: "hero actions" "hero honor";
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-content: center;
+  column-gap: clamp(40px, 6vw, 96px);
+  row-gap: 8px;
+  padding: 40px;
+}
+.is-desktop .hero { grid-area: hero; align-self: center; padding: 0; }
+.is-desktop .hero-arch { width: 100%; padding: 70px 36px 48px; border-radius: 240px 240px 32px 32px; }
+.is-desktop .hero-arch::after { border-radius: 232px 232px 25px 25px; }
+.is-desktop .emblem { width: 140px; height: 140px; margin-bottom: 22px; }
+.is-desktop .emblem-star-inner { inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); }
+.is-desktop .emblem-glyph { font-size: 2.3rem; }
+.is-desktop .hero-kicker { font-size: .8rem; }
+.is-desktop .hero-title { font-size: 3.4rem; }
+.is-desktop .home-actions { grid-area: actions; width: 100%; margin: 0; align-self: end; padding-bottom: 6px; }
+.is-desktop .honor { grid-area: honor; width: 100%; margin: 14px 0 0; align-self: start; }
+.is-desktop .home-sound { top: 24px; right: 28px; }
+
+/* ═════════ Configuration ═════════ */
+.is-desktop .screen-setup .scroll { padding-top: 8px; }
+.is-desktop .setup-block { padding: 0 4px; }
+.is-desktop .players-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.is-desktop .player-field kbd { font-size: .72rem; padding: 0 6px; }
+.is-desktop .segmented-text button { font-size: .9rem; }
+
+/* ═════════ Jeu : plateau grand écran ═════════ */
+.is-desktop .game-bar { padding: 14px 28px; gap: 14px; }
+.is-desktop .game-bar .icon-btn { width: 44px; height: 44px; }
+.is-desktop .game-progress { max-width: 680px; margin: 0 auto; }
+.is-desktop .game-progress-label { font-size: .9rem; text-align: center; }
+.is-desktop .rank-strip { justify-content: center; padding: 0 28px 14px; gap: 10px; }
+.is-desktop .rank-chip { font-size: .95rem; padding: 7px 14px 7px 7px; }
+.is-desktop .rank-name { max-width: 160px; }
+.is-desktop .rank-score { font-size: 1rem; }
+.is-desktop .solo-stat { flex: 0 1 160px; }
+
+.is-desktop .stage {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 32px 16px;
+  gap: 22px;
+  align-items: center;
+}
+.is-desktop .stage > * { width: 100%; }
+.is-desktop .q-card { max-width: 1000px; padding: 30px 40px 34px; border-radius: 30px; }
+.is-desktop .q-card::before { top: 14px; left: 14px; width: 22px; height: 22px; }
+.is-desktop .q-card::after { bottom: 14px; right: 14px; width: 22px; height: 22px; }
+.is-desktop .pill { font-size: .8rem; padding: 5px 14px; }
+.is-desktop .q-text { font-size: clamp(1.6rem, 2.4vw, 2.3rem); line-height: 1.35; }
+
+.is-desktop .launch-btn { max-width: 460px; min-height: 68px; font-size: 1.1rem; }
+.is-desktop .hint { font-size: .95rem; }
+
+.is-desktop .ring { width: 180px; height: 180px; }
+.is-desktop .ring-value { font-size: 4rem; }
+.is-desktop .timer-label { font-size: 1.15rem; }
+.is-desktop .label-strong { font-size: 2.2rem; }
+.is-desktop .ring-small { width: 110px; height: 110px; }
+.is-desktop .ring-small .ring-value { font-size: 2.6rem; }
+
+.is-desktop .answer-banner { max-width: 760px; padding: 24px; }
+.is-desktop .answer-who { font-size: 1.4rem; }
+.is-desktop .answer-call { font-size: 2.6rem; }
+.is-desktop .answer-row { max-width: 560px; gap: 22px; }
+.is-desktop .rebound-text { max-width: 760px; font-size: 1.25rem; padding: 24px 32px; }
+
+/* Révélation : carte à gauche, validation à droite */
+.is-desktop .screen-game[data-phase="answering"] .q-text,
+.is-desktop .screen-game[data-phase="reveal"] .q-text,
+.is-desktop .screen-game[data-phase="judged"] .q-text { font-size: clamp(1.2rem, 1.7vw, 1.6rem); }
+.is-desktop .screen-game[data-phase="answering"] .q-card,
+.is-desktop .screen-game[data-phase="reveal"] .q-card,
+.is-desktop .screen-game[data-phase="judged"] .q-card { padding: 20px 32px 22px; }
+
+.is-desktop .panel-reveal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "status status" "card actions";
+  align-items: center;
+  column-gap: 28px;
+  row-gap: 12px;
+  max-width: 1100px;
+}
+.is-desktop .reveal-status { grid-area: status; font-size: 1.15rem; }
+.is-desktop .panel-reveal .flip { grid-area: card; max-width: none; height: 100%; min-height: 300px; max-height: 520px; }
+.is-desktop .reveal-actions { grid-area: actions; max-width: none; }
+.is-desktop .judge { grid-template-columns: 1fr; gap: 12px; }
+.is-desktop .judge .btn { min-height: 64px; font-size: .95rem; }
+.is-desktop .judge .btn[data-correct="1"]::after,
+.is-desktop .judge .btn[data-correct="0"]::after,
+.is-desktop [data-action="next-question"]::after {
+  margin-left: 6px; padding: 1px 8px; border-radius: 6px;
+  font-size: .72rem; letter-spacing: 0; background: rgba(255, 255, 255, .22);
+}
+.is-desktop .judge .btn[data-correct="1"]::after { content: "V"; }
+.is-desktop .judge .btn[data-correct="0"]::after { content: "X"; background: rgba(169, 85, 74, .12); }
+.is-desktop [data-action="next-question"]::after { content: "Espace"; background: rgba(6, 38, 30, .1); }
+.is-desktop .feedback { font-size: 1.1rem; }
+
+.is-desktop .flip-front-title { font-size: 2.2rem; }
+.is-desktop .flip-star { width: 100px; height: 100px; }
+.is-desktop .flip-front-sub::after { content: " · touche R"; }
+.is-desktop .back-scroll { padding: 26px 32px 30px; gap: 16px; }
+.is-desktop .back-answer { font-size: clamp(1.7rem, 2.4vw, 2.3rem); }
+.is-desktop .back-expl p { font-size: 1.05rem; }
+.is-desktop .back-hadith { padding: 16px 20px; }
+.is-desktop .ar { font-size: 1.7rem; }
+.is-desktop .fr { font-size: 1.08rem; }
+.is-desktop .ref { font-size: .88rem; }
+
+/* Zones de joueurs : une rangée, chacun sa touche */
+.is-desktop .zones {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  gap: 16px;
+  padding: 10px 32px 14px;
+}
+.is-desktop .zone { --zh: 190px; --bz: 104px; border-radius: 28px; padding: 14px 16px 16px; }
+.is-desktop[data-players="1"] .zone,
+.is-desktop .screen-game[data-players="1"] .zone { --zh: 210px; --bz: 120px; }
+.is-desktop .screen-game[data-players="4"] .zone { --zh: 180px; --bz: 96px; }
+.is-desktop .zone-head { gap: 10px; }
+.is-desktop .zone-sym { width: 34px; height: 34px; border-radius: 10px; font-size: 1.2rem; }
+.is-desktop .zone-name { font-size: 1.15rem; }
+.is-desktop .zone-score { font-size: 1.6rem; }
+.is-desktop .zone-status { font-size: .85rem; }
+.is-desktop .zone.is-winner .zone-status { font-size: .95rem; }
+.is-desktop .zone.is-compact { padding: 12px 16px; }
+.zone-key {
+  flex: none;
+  min-width: 30px; height: 30px; padding: 0 8px;
+  display: inline-grid; place-items: center;
+  border-radius: 8px;
+  font-family: var(--font); font-size: .9rem; font-weight: 800;
+  color: var(--pc);
+  background: var(--paper);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--pc) 35%, transparent), 0 0 0 1.5px color-mix(in srgb, var(--pc) 45%, transparent);
+}
+.is-desktop .zone.is-armed .zone-key { background: var(--pc); color: #fff; animation: beat 1.6s ease-in-out infinite; }
+.is-desktop .zone.is-armed:hover .buzzer { transform: scale(1.06); }
+
+/* Barre des raccourcis de l'animateur */
+.is-desktop .host-keys {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+  padding: 8px 24px 12px;
+  font-size: .8rem; color: var(--muted);
+  position: relative; z-index: 2;
+}
+.is-desktop .host-keys kbd { font-size: .72rem; margin-right: 4px; }
+
+/* ═════════ Résultats ═════════ */
+.is-desktop .screen-results .scroll { padding-top: 32px; }
+.is-desktop .results-hero { max-width: 640px; padding: 48px 32px 36px; }
+.is-desktop .results-score { font-size: 4rem; }
+.is-desktop .results-title { font-size: 2.6rem; }
+.is-desktop .review-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+
+/* ═════════ Règles & bibliothèque ═════════ */
+.is-desktop .screen-rules .scroll { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; max-width: none; }
+.is-desktop .screen-rules .scroll > * { max-width: none; margin: 0; }
+.is-desktop .screen-rules .scroll { padding-left: max(24px, calc((100% - 1000px) / 2)); padding-right: max(24px, calc((100% - 1000px) / 2)); }
+.is-desktop .rule-card-note { grid-column: 1 / -1; }
+.is-desktop .lib-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.is-desktop .screen-library .scroll > * { max-width: 1100px; }
+.is-desktop .library-tools { max-width: 1100px; flex-direction: row; align-items: center; }
+.is-desktop .library-tools .search { flex: 0 0 380px; }
+.is-desktop .library-tools .chips-scroll { flex-wrap: wrap; }
+
+/* Écrans d'ordinateur peu hauts (portables 13") */
+@media (max-height: 820px) {
+  .is-desktop .stage { padding-top: 18px; gap: 16px; }
+  .is-desktop .q-card { padding: 22px 32px 24px; }
+  .is-desktop .ring { width: 140px; height: 140px; }
+  .is-desktop .ring-value { font-size: 3.2rem; }
+  .is-desktop .zone { --zh: 160px !important; --bz: 84px !important; }
+  .is-desktop .panel-reveal .flip { min-height: 260px; }
+  .is-desktop .hero-arch { padding-top: 48px; }
+  .is-desktop .emblem { width: 110px; height: 110px; }
+}
+
+/* Fenêtre étroite : on retrouve une disposition proche du mobile */
+@media (max-width: 860px) {
+  .is-desktop .screen-home.is-active { grid-template-columns: minmax(0, 440px); grid-template-areas: "hero" "actions" "honor"; overflow-y: auto; align-content: start; }
+  .is-desktop .panel-reveal { grid-template-columns: 1fr; grid-template-areas: "status" "card" "actions"; }
+  .is-desktop .lib-list, .is-desktop .review-list, .is-desktop .screen-rules .scroll, .is-desktop .players-edit { grid-template-columns: 1fr; }
+}

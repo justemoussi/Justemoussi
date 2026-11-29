@@ -23,6 +23,11 @@
   const symbolSvg = (sym, cls) =>
     `<svg class="${cls || "sym"}" viewBox="${sym === "star8" ? "0 0 100 100" : "0 0 24 24"}" aria-hidden="true"><use href="#i-${sym}"/></svg>`;
 
+  /* Version : « mobile » (smartphone, buzzers tactiles) ou « desktop » (ordinateur, clavier) */
+  const DESKTOP = TS.LAYOUT === "desktop";
+  /* Touches de buzzer sur ordinateur : réparties sur le clavier pour 4 joueurs côte à côte */
+  const BUZZ_KEYS = ["a", "f", "j", "l"];
+
   const catById = {};
   TS.CATEGORIES.forEach((c) => { catById[c.id] = c; });
 
@@ -77,7 +82,11 @@
   /* ═════════ Configuration ═════════ */
   function renderSetup() {
     qsa("#count-seg button").forEach((b) => b.classList.toggle("is-on", +b.dataset.count === setup.count));
-    $("count-hint").textContent = setup.count === 1
+    $("count-hint").textContent = DESKTOP
+      ? (setup.count === 1
+        ? "Mode solo : buzzez avec la touche A, la barre d'espace ou la souris."
+        : "Chaque joueur buzze avec sa touche : " + BUZZ_KEYS.slice(0, setup.count).map((k) => k.toUpperCase()).join(", ") + " (ou d'un clic).")
+      : setup.count === 1
       ? "Mode solo : un grand buzzer, vous vous évaluez honnêtement."
       : setup.count === 2 ? "Écran partagé en deux zones de buzzer."
       : setup.count === 3 ? "Écran partagé en trois zones équilibrées."
@@ -89,7 +98,7 @@
         <label class="player-row" style="--pc:${st.color};--ps:${st.soft}">
           <span class="player-badge">${symbolSvg(st.symbol)}</span>
           <span class="player-field">
-            <small>Joueur ${i + 1} · ${st.label}</small>
+            <small>Joueur ${i + 1} · ${st.label}${DESKTOP ? ` · touche <kbd>${BUZZ_KEYS[i].toUpperCase()}</kbd>` : ""}</small>
             <input type="text" maxlength="16" data-name-index="${i}" placeholder="Joueur ${i + 1}" value="${esc(setup.names[i] || "")}" autocomplete="off" enterkeyhint="done">
           </span>
         </label>`;
@@ -103,7 +112,7 @@
     qsa("#total-seg button").forEach((b) => b.classList.toggle("is-on", +b.dataset.total === setup.total));
     $("opt-streak").checked = setup.streakBonus;
     $("opt-face").checked = setup.faceToFace;
-    qsa("[data-multi-only]").forEach((el) => { el.hidden = setup.count === 1; });
+    qsa("[data-multi-only]").forEach((el) => { el.hidden = setup.count === 1 || DESKTOP; });
     updateAvailable();
   }
 
@@ -153,7 +162,7 @@
       level: setup.level,
       total: setup.total,
       streakBonus: setup.streakBonus,
-      faceToFace: setup.faceToFace && setup.count > 1
+      faceToFace: !DESKTOP && setup.faceToFace && setup.count > 1
     };
   }
 
@@ -202,6 +211,7 @@
         <div class="zone-head">
           <span class="zone-sym">${symbolSvg(p.symbol)}</span>
           <span class="zone-name">${esc(p.name)}</span>
+          ${DESKTOP ? `<kbd class="zone-key" title="Touche de buzzer">${BUZZ_KEYS[p.id].toUpperCase()}</kbd>` : ""}
           <span class="zone-score" data-score>0</span>
         </div>
         <div class="buzzer" role="button" aria-label="Buzzer de ${esc(p.name)}">
@@ -215,7 +225,7 @@
 
     const fill = (el, list, flip) => {
       el.innerHTML = list.map((p) => zoneHtml(p, flip)).join("");
-      el.style.setProperty("--cols", list.length === 4 ? 2 : Math.max(1, list.length));
+      el.style.setProperty("--cols", list.length === 4 && !DESKTOP ? 2 : Math.max(1, list.length));
       el.hidden = list.length === 0;
     };
     fill($("zones-top"), top, true);
@@ -259,7 +269,11 @@
     void card.offsetWidth;
     card.classList.add("enter");
     resetFlip(true);
-    $("launch-hint").textContent = game.isSolo()
+    $("launch-hint").textContent = DESKTOP
+      ? (game.isSolo()
+        ? "Lisez la question, puis lancez le chronomètre (Espace)."
+        : "Lisez la question à voix haute, puis lancez-la (Espace) : les touches de buzzer s'activeront.")
+      : game.isSolo()
       ? "Lisez la question, puis lancez le chronomètre."
       : "Lisez la question à voix haute, puis lancez-la : les buzzers s'activeront.";
     $("stage").scrollTop = 0;
@@ -614,16 +628,18 @@
   }
 
   /* ─── Réponse pour l'animateur (appui maintenu) ─── */
+  function showPeek() {
+    if (!game || !game.current()) return;
+    $("peek-answer").innerHTML = rich(game.current().a);
+    $("peek").hidden = false;
+  }
+  function hidePeek() { $("peek").hidden = true; }
+
   function bindPeek() {
     const btn = $("peek-btn");
     const peek = $("peek");
-    const open = (e) => {
-      e.preventDefault();
-      if (!game || !game.current()) return;
-      $("peek-answer").innerHTML = rich(game.current().a);
-      peek.hidden = false;
-    };
-    const close = () => { peek.hidden = true; };
+    const open = (e) => { e.preventDefault(); showPeek(); };
+    const close = hidePeek;
     btn.addEventListener("pointerdown", open);
     ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => btn.addEventListener(ev, close));
     btn.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -822,15 +838,38 @@
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); }
   });
 
-  /* Raccourcis clavier (ordinateur) */
+  /* Raccourcis clavier
+   *  Buzzers : 1-4 (les deux versions) ; A, F, J, L (version ordinateur)
+   *  Animateur : Espace = lancer / retourner / continuer · Entrée = réponse donnée
+   *              R = retourner la carte · V = bonne réponse · X = mauvaise réponse
+   *              K (maintenir) = voir la réponse · Échap = quitter */
+  const canJudge = () => game && game.phase === "reveal" && game.responder !== null && (flipped || hiddenJudge);
   document.addEventListener("keydown", (e) => {
     if (!game || !$("screen-game").classList.contains("is-active")) return;
     if (e.target.tagName === "INPUT" || !$("modal").hidden) return;
-    if (/^[1-4]$/.test(e.key)) { tryBuzz(+e.key - 1); return; }
-    if (e.key === " " || e.key === "Enter") {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const ph = game.phase;
+
+    let buzzIndex = /^[1-4]$/.test(k) ? +k - 1 : (DESKTOP ? BUZZ_KEYS.indexOf(k) : -1);
+    if (buzzIndex >= game.players.length) buzzIndex = -1;
+    if (DESKTOP && game.isSolo() && k === " " && ph === "open") buzzIndex = 0;
+    if (buzzIndex !== -1) {
+      e.preventDefault();
+      if (!e.repeat) tryBuzz(buzzIndex);
+      return;
+    }
+
+    if (k === "k") { if (!e.repeat) showPeek(); return; }
+    if (k === "Escape") { actions["quit-game"](); return; }
+    if (k === "v" && canJudge()) { game.judge(true); return; }
+    if (k === "x" && canJudge()) { game.judge(false); return; }
+    if (k === "r" && (ph === "reveal" || ph === "judged") && !flipped) { flipCard(); return; }
+
+    if (k === " " || k === "Enter") {
       if (e.target.closest && e.target.closest("button, [role=button]") && e.target.id !== "flip-card") return;
       e.preventDefault();
-      const ph = game.phase;
+      if (e.repeat) return;
       if (ph === "ready") game.launch();
       else if (ph === "answering") game.answerGiven();
       else if ((ph === "reveal" && game.responder === null) || ph === "judged") {
@@ -838,10 +877,13 @@
       } else if (ph === "reveal" && !flipped) flipCard();
     }
   });
+  document.addEventListener("keyup", (e) => {
+    if (e.key && e.key.toLowerCase() === "k") hidePeek();
+  });
 
   /* Empêche le zoom par double-tap pendant la partie (iOS) */
   let lastTouch = 0;
-  $("screen-game").addEventListener("touchend", (e) => {
+  if (!DESKTOP) $("screen-game").addEventListener("touchend", (e) => {
     const t = Date.now();
     if (t - lastTouch < 350) e.preventDefault();
     lastTouch = t;
@@ -849,6 +891,7 @@
 
   bindPeek();
   updateSoundIcons();
+  document.body.classList.toggle("is-desktop", DESKTOP);
   show("home");
 
   /* Application installable (si servie en http/https) */
